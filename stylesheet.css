@@ -826,6 +826,12 @@ header {
     transform: translateY(-3px);
 }
 
+@media (max-width: 47.999em) {
+    .back-to-top {
+        position: static;
+    }
+}
+
 /* Legal page (privacy policy): a centred, boxed card */
 .legal {
     width: min(100% - 2 * var(--gutter), 52rem);
@@ -986,6 +992,10 @@ header {
     .footer-container {
         grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
         text-align: left;
+    }
+
+    .back-to-top {
+        bottom: calc(var(--gutter) + 4rem);
     }
 
     .footer-logo {
