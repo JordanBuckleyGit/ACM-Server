@@ -995,7 +995,7 @@ header {
     }
 
     .back-to-top {
-        bottom: calc(var(--gutter) + 4rem);
+        bottom: calc(var(--gutter, 1rem) + 4rem);
     }
 
     .footer-logo {
