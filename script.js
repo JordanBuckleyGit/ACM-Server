@@ -51,3 +51,10 @@ if (contact) {
     contact.addEventListener("animationend", () => contact.classList.remove("highlight"));
 }
 
+/* AUTOMATIC COPYRIGHT YEAR UPDATE */
+const year = document.getElementById("year");
+
+if (year) {
+    year.textContent = new Date().getFullYear();
+}
+

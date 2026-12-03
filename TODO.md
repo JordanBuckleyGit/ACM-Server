@@ -138,7 +138,6 @@ Deploying:
 - [ ] **Search engines** *(optional)*: add acm.ucc.ie to Google Search Console and submit `https://acm.ucc.ie/sitemap.xml`.
 
 Regular upkeep:
-- [ ] **Copyright year:** change `&copy; 2026` to 2027 in the footer of all 3 pages in January.
 - [ ] **Sitemap dates:** after big content changes, update the `<lastmod>` dates in `sitemap.xml` (currently 2026-11-26).
 - [ ] **`llms.txt`:** mention the May hackathon once it's confirmed.
 - [ ] **Website time machine** (`links/pastEvents.html`, `.year-line`): once a year, add the newest Wayback Machine snapshot. Copy a `<li>` and change the year and the snapshot date in its link (find the dates at web.archive.org/web/*/acm.ucc.ie).
