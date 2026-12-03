@@ -107,10 +107,8 @@ Both of these go to the "coming soon" page (`links/comingSoon.html`) until they'
   - It's local only (`scripts/` is git-ignored).
   - It backs up originals to `images-originals/`, which is also ignored.
   - It uses `sips`, built into macOS.
-- [ ] *(Optional)* `images/events/event5.jpeg` is still 720 KB. Lowering the events limit in the script (e.g. to 1200) would shrink it.
-- [ ] *(Optional)* Rename `event4.JPG`, `event5.jpeg` and `poster.jpeg` to lowercase `.jpg` for consistency. GitHub Pages is case-sensitive, so update every reference:
-  - **Event photos:** `links/pastEvents.html`.
-  - **Poster:** the hero and the search-engine data in `index.html`, and the card plus fullscreen view in `links/pastEvents.html`.
+- [x] Compressed event photos to 1200 px wide or less and below 250 KB.
+- [x] Renamed `event4.JPG`, `event5.jpeg` and `poster.jpeg` to lowercase `.jpg`; updated their website references.
 
 ## 8. Hosting on the college server (https://acm.ucc.ie/)
 
