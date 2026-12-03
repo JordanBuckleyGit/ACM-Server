@@ -70,9 +70,9 @@ Both of these go to the "coming soon" page (`links/comingSoon.html`) until they'
 ## 4. Team (`team.js`, photos in `images/team/`)
 
 - **Current state:** 12 active members. Every one has a matching, compressed photo and a valid LinkedIn link. Andrea and Leonid are commented out.
-- [x] **Card visual audit:** all 12 active cards were inspected at 1440 x 900, 1280 x 800, 390 x 844 and 320 x 700. The cards stay aligned, images are not stretched, and no heads are accidentally cropped. Alona, Gerwin, Jordan, Jacob, Dan and Jake's crops are visually acceptable; no photo crop changes were needed.
-- [ ] **Evan Howard** (`images/team/evan_howard.jpg`): the landscape full-body image leaves his face small in the card. Not fixed; a closer source photo is recommended rather than a tighter crop that removes context.
-- [ ] **Hein Htet Soe** (`images/team/hein_htet_soe.jpg`): the 198 x 296 px source is visibly soft at card size. Not fixed; a larger original (about 600 x 800) is needed. Do not upscale this file.
+- [ ] **Hein Htet Soe's photo is too small** (198 x 296 px). It looks blurry on the card, so get a larger one (about 600 x 800).
+- [ ] **Check the crops:** Alona, Gerwin, Evan and Jordan's photos are landscape and Jacob's is very tall, so the cards crop them from the centre. Make sure no faces are cut off.
+- [x] **Ewea Oshiogwemoh's name at 320 px:** the surname wrapped awkwardly. Fixed in `changes.css` with narrower card text padding and a smaller name size at widths up to 20em; verified in the rendered page.
 - [ ] **Delete the unused photo `images/team/jordan_buckley2.jpg`**, the old 400 x 400 one.
 - [ ] **Card order:** cards appear in the order of the `members` list. Move entries to reorder.
 - **Adding someone:** add `{ firstName, lastName, role, linkedIn }` to `members`.
@@ -137,7 +137,6 @@ Deploying:
 - [ ] **Search engines** *(optional)*: add acm.ucc.ie to Google Search Console and submit `https://acm.ucc.ie/sitemap.xml`.
 
 Regular upkeep:
-- [ ] **Copyright year:** change `&copy; 2026` to 2027 in the footer of all 3 pages in January.
 - [ ] **Sitemap dates:** after big content changes, update the `<lastmod>` dates in `sitemap.xml` (currently 2026-11-26).
 - [ ] **`llms.txt`:** mention the May hackathon once it's confirmed.
 - [ ] **Website time machine** (`links/pastEvents.html`, `.year-line`): once a year, add the newest Wayback Machine snapshot. Copy a `<li>` and change the year and the snapshot date in its link (find the dates at web.archive.org/web/*/acm.ucc.ie).
