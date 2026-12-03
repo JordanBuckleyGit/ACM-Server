@@ -70,8 +70,9 @@ Both of these go to the "coming soon" page (`links/comingSoon.html`) until they'
 ## 4. Team (`team.js`, photos in `images/team/`)
 
 - **Current state:** 12 active members. Every one has a matching, compressed photo and a valid LinkedIn link. Andrea and Leonid are commented out.
-- [ ] **Hein Htet Soe's photo is too small** (198 x 296 px). It looks blurry on the card, so get a larger one (about 600 x 800).
-- [ ] **Check the crops:** Alona, Gerwin, Evan and Jordan's photos are landscape and Jacob's is very tall, so the cards crop them from the centre. Make sure no faces are cut off.
+- [x] **Card visual audit:** all 12 active cards were inspected at 1440 x 900, 1280 x 800, 390 x 844 and 320 x 700. The cards stay aligned, images are not stretched, and no heads are accidentally cropped. Alona, Gerwin, Jordan, Jacob, Dan and Jake's crops are visually acceptable; no photo crop changes were needed.
+- [ ] **Evan Howard** (`images/team/evan_howard.jpg`): the landscape full-body image leaves his face small in the card. Not fixed; a closer source photo is recommended rather than a tighter crop that removes context.
+- [ ] **Hein Htet Soe** (`images/team/hein_htet_soe.jpg`): the 198 x 296 px source is visibly soft at card size. Not fixed; a larger original (about 600 x 800) is needed. Do not upscale this file.
 - [ ] **Delete the unused photo `images/team/jordan_buckley2.jpg`**, the old 400 x 400 one.
 - [ ] **Card order:** cards appear in the order of the `members` list. Move entries to reorder.
 - **Adding someone:** add `{ firstName, lastName, role, linkedIn }` to `members`.
@@ -106,10 +107,8 @@ Both of these go to the "coming soon" page (`links/comingSoon.html`) until they'
   - It's local only (`scripts/` is git-ignored).
   - It backs up originals to `images-originals/`, which is also ignored.
   - It uses `sips`, built into macOS.
-- [ ] *(Optional)* `images/events/event5.jpeg` is still 720 KB. Lowering the events limit in the script (e.g. to 1200) would shrink it.
-- [ ] *(Optional)* Rename `event4.JPG`, `event5.jpeg` and `poster.jpeg` to lowercase `.jpg` for consistency. GitHub Pages is case-sensitive, so update every reference:
-  - **Event photos:** `links/pastEvents.html`.
-  - **Poster:** the hero and the search-engine data in `index.html`, and the card plus fullscreen view in `links/pastEvents.html`.
+- [x] Compressed event photos to 1200 px wide or less and below 250 KB.
+- [x] Renamed `event4.JPG`, `event5.jpeg` and `poster.jpeg` to lowercase `.jpg`; updated their website references.
 
 ## 8. Hosting on the college server (https://acm.ucc.ie/)
 
