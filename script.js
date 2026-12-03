@@ -8,25 +8,55 @@ const navBar = document.getElementById("nav-bar");
 const backToTop = document.querySelector(".back-to-top");
 
 /* Mobile menu ------------------------------------------------------------ */
-function setMenuOpen(open) {
-    navBar.classList.toggle("active", open);
-    hamburger.setAttribute("aria-expanded", String(open));
-}
 
-hamburger.addEventListener("click", () => {
-    setMenuOpen(!navBar.classList.contains("active"));
-});
+if (nav && hamburger && navBar) {
 
-// Close the menu after following a link, or on any click outside the nav.
-document.addEventListener("click", (event) => {
-    if (!nav.contains(event.target) || event.target.closest("#nav-bar a")) {
-        setMenuOpen(false);
+    function setMenuOpen(open) {
+        navBar.classList.toggle("active", open);
+
+        hamburger.setAttribute("aria-expanded", String(open));
+        hamburger.setAttribute(
+            "aria-label",
+            open ? "Close navigation" : "Open navigation"
+        );
     }
-});
 
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenuOpen(false);
-});
+    function closeMenu(returnFocus = false) {
+        setMenuOpen(false);
+
+        if (returnFocus) {
+            hamburger.focus();
+        }
+    }
+
+    // Toggle menu
+    hamburger.addEventListener("click", () => {
+        const isOpen = navBar.classList.contains("active");
+        setMenuOpen(!isOpen);
+    });
+
+    // Close after following a navigation link
+    navBar.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+            closeMenu();
+        }
+    });
+
+    // Close when clicking outside navigation
+    document.addEventListener("click", (event) => {
+        if (!nav.contains(event.target)) {
+            closeMenu();
+        }
+    });
+
+    // Close with Escape
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && navBar.classList.contains("active")) {
+            closeMenu(true);
+        }
+    });
+
+}
 
 /* Scroll-dependent UI (passive listener, so it never delays scrolling) --- */
 function onScroll() {
