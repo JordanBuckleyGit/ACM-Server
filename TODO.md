@@ -72,6 +72,7 @@ Both of these go to the "coming soon" page (`links/comingSoon.html`) until they'
 - **Current state:** 12 active members. Every one has a matching, compressed photo and a valid LinkedIn link. Andrea and Leonid are commented out.
 - [ ] **Hein Htet Soe's photo is too small** (198 x 296 px). It looks blurry on the card, so get a larger one (about 600 x 800).
 - [ ] **Check the crops:** Alona, Gerwin, Evan and Jordan's photos are landscape and Jacob's is very tall, so the cards crop them from the centre. Make sure no faces are cut off.
+- [x] **Ewea Oshiogwemoh's name at 320 px:** the surname wrapped awkwardly. Fixed in `changes.css` with narrower card text padding and a smaller name size at widths up to 20em; verified in the rendered page.
 - [ ] **Delete the unused photo `images/team/jordan_buckley2.jpg`**, the old 400 x 400 one.
 - [ ] **Card order:** cards appear in the order of the `members` list. Move entries to reorder.
 - **Adding someone:** add `{ firstName, lastName, role, linkedIn }` to `members`.
