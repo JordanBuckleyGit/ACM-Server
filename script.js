@@ -10,17 +10,23 @@ const backToTop = document.querySelector(".back-to-top");
 /* Mobile menu ------------------------------------------------------------ */
 
 if (nav && hamburger && navBar) {
+    const desktopQuery = window.matchMedia("(min-width: 72em)");
 
     function setMenuOpen(open) {
-        navBar.classList.toggle("active", open);
-        navBar.inert = !open;
+        const isDesktop = desktopQuery.matches;
+        const isOpen = isDesktop || open;
 
-        hamburger.setAttribute("aria-expanded", String(open));
+        navBar.classList.toggle("active", !isDesktop && open);
+        navBar.inert = !isDesktop && !open;
+
+        hamburger.setAttribute("aria-expanded", String(isOpen));
         hamburger.setAttribute(
             "aria-label",
-            open ? "Close navigation" : "Open navigation"
+            !isDesktop && isOpen ? "Close navigation" : "Open navigation"
         );
     }
+
+    setMenuOpen(false);
 
     function closeMenu(returnFocus = false) {
         setMenuOpen(false);
@@ -59,11 +65,8 @@ if (nav && hamburger && navBar) {
 
     // Reset the mobile menu state when switching to desktop,
     // so it does not unexpectedly reopen when returning to mobile.
-    const desktopQuery = window.matchMedia("(min-width: 72em)");
     desktopQuery.addEventListener("change", () => {
-        if (desktopQuery.matches) {
-            setMenuOpen(false);
-        }
+        setMenuOpen(false);
     });
 }
 
