@@ -72,7 +72,7 @@ Both of these go to the "coming soon" page (`links/comingSoon.html`) until they'
 - **Current state:** 12 active members. Every one has a matching, compressed photo and a valid LinkedIn link. Andrea and Leonid are commented out.
 - [ ] **Hein Htet Soe's photo is too small** (198 x 296 px). It looks blurry on the card, so get a larger one (about 600 x 800).
 - [ ] **Check the crops:** Alona, Gerwin, Evan and Jordan's photos are landscape and Jacob's is very tall, so the cards crop them from the centre. Make sure no faces are cut off.
-- [x] **Back-to-Top overlap:** at 320 x 700 the fixed control obscured Hein's role; at 1280 x 800 it also overlapped the footer LinkedIn link. Fixed in `stylesheet.css`: the mobile control now sits in footer flow, and the desktop control is raised clear of the footer row. Verified on the home, past-events and privacy pages at all four target viewports.
+- [x] **Ewea Oshiogwemoh's name at 320 px:** the surname wrapped awkwardly. Fixed in `changes.css` with narrower card text padding and a smaller name size at widths up to 20em; verified in the rendered page.
 - [ ] **Delete the unused photo `images/team/jordan_buckley2.jpg`**, the old 400 x 400 one.
 - [ ] **Card order:** cards appear in the order of the `members` list. Move entries to reorder.
 - **Adding someone:** add `{ firstName, lastName, role, linkedIn }` to `members`.
@@ -139,7 +139,6 @@ Deploying:
 - [ ] **Search engines** *(optional)*: add acm.ucc.ie to Google Search Console and submit `https://acm.ucc.ie/sitemap.xml`.
 
 Regular upkeep:
-- [ ] **Copyright year:** change `&copy; 2026` to 2027 in the footer of all 3 pages in January.
 - [ ] **Sitemap dates:** after big content changes, update the `<lastmod>` dates in `sitemap.xml` (currently 2026-11-26).
 - [ ] **`llms.txt`:** mention the May hackathon once it's confirmed.
 - [ ] **Website time machine** (`links/pastEvents.html`, `.year-line`): once a year, add the newest Wayback Machine snapshot. Copy a `<li>` and change the year and the snapshot date in its link (find the dates at web.archive.org/web/*/acm.ucc.ie).

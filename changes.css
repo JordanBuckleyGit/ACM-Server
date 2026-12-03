@@ -303,6 +303,17 @@
 }
 
 /* 2. Media queries -------------------------------------------------------- */
+@media (max-width: 20em) {
+    .team-info {
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+
+    .team-info h3 {
+        font-size: 0.85rem;
+    }
+}
+
 @media (min-width: 40em) {
     .team-container {
         --cols: 3;
