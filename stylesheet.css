@@ -209,24 +209,47 @@ header {
     border-radius: var(--radius);
 }
 
-/* Mobile: drop-down panel under the nav, opened by script.js */
+/* Mobile dropdown */
 .nav-bar {
-    display: none;
+    display: flex;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
+
     flex-direction: column;
     gap: 0.25rem;
+
     padding: 0.75rem var(--gutter) 1.25rem;
     list-style: none;
+
     background: rgba(10, 14, 39, 0.98);
     border-bottom: 1px solid var(--color-border);
     box-shadow: var(--shadow);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-0.5rem);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0s linear 0.2s;
 }
 
 .nav-bar.active {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0s linear 0s;
 }
 
 .nav-bar a {
@@ -1069,20 +1092,30 @@ header {
     }
 }
 
-/* Full nav fits from ~1150px; below that the hamburger menu is used */
+/* Full navigation fits from ~1150px */
 @media (min-width: 72em) {
     .hamburger {
         display: none;
     }
 
     .nav-bar {
-        display: flex;
         position: static;
         flex-direction: row;
         padding: 0;
+
         background: none;
         border: 0;
         box-shadow: none;
+
+        /* Always visible on desktop */
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: none;
+
+        /* No mobile dropdown animation */
+        transition: none;
     }
 }
 
