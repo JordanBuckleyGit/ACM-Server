@@ -13,6 +13,7 @@ if (nav && hamburger && navBar) {
 
     function setMenuOpen(open) {
         navBar.classList.toggle("active", open);
+        navBar.inert = !open;
 
         hamburger.setAttribute("aria-expanded", String(open));
         hamburger.setAttribute(
@@ -56,6 +57,14 @@ if (nav && hamburger && navBar) {
         }
     });
 
+    // Reset the mobile menu state when switching to desktop,
+    // so it does not unexpectedly reopen when returning to mobile.
+    const desktopQuery = window.matchMedia("(min-width: 72em)");
+    desktopQuery.addEventListener("change", () => {
+        if (desktopQuery.matches) {
+            setMenuOpen(false);
+        }
+    });
 }
 
 /* Scroll-dependent UI (passive listener, so it never delays scrolling) --- */
