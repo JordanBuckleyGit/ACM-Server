@@ -8,25 +8,45 @@ const navBar = document.getElementById("nav-bar");
 const backToTop = document.querySelector(".back-to-top");
 
 /* Mobile menu ------------------------------------------------------------ */
-function setMenuOpen(open) {
-    navBar.classList.toggle("active", open);
-    hamburger.setAttribute("aria-expanded", String(open));
-}
 
-hamburger.addEventListener("click", () => {
-    setMenuOpen(!navBar.classList.contains("active"));
-});
+if (nav && hamburger && navBar) {
+    function setMenuOpen(open) {
+        navBar.classList.toggle("active", open);
 
-// Close the menu after following a link, or on any click outside the nav.
-document.addEventListener("click", (event) => {
-    if (!nav.contains(event.target) || event.target.closest("#nav-bar a")) {
-        setMenuOpen(false);
+        hamburger.setAttribute("aria-expanded", String(open));
+        hamburger.setAttribute(
+            "aria-label",
+            open ? "Close navigation" : "Open navigation"
+        );
     }
-});
 
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenuOpen(false);
-});
+    // Toggle menu
+    hamburger.addEventListener("click", () => {
+        const isOpen = navBar.classList.contains("active");
+        setMenuOpen(!isOpen);
+    });
+
+    // Close after following a navigation link or clicking outside navigation
+    document.addEventListener("click", (event) => {
+        const clickedNavLink = navBar.contains(event.target) && event.target.closest("a");
+
+        if (!nav.contains(event.target) || clickedNavLink) {
+            setMenuOpen(false);
+        }
+    });
+
+    // Close with Escape
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && navBar.classList.contains("active")) {
+            setMenuOpen(false);
+            hamburger.focus();
+        }
+    });
+
+    // Reset the mobile menu state when switching to desktop,
+    // so it does not unexpectedly reopen when returning to mobile.
+    window.matchMedia("(min-width: 72em)").addEventListener("change", () => setMenuOpen(false));
+}
 
 /* Scroll-dependent UI (passive listener, so it never delays scrolling) --- */
 function onScroll() {
