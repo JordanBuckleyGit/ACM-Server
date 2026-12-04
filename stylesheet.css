@@ -232,7 +232,7 @@ header {
 
     transform: translateY(-0.5rem);
 
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
 .nav-bar.active {
@@ -240,8 +240,6 @@ header {
     visibility: visible;
 
     transform: translateY(0);
-
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0s;
 }
 
 .nav-bar a {
