@@ -10,30 +10,14 @@ const backToTop = document.querySelector(".back-to-top");
 /* Mobile menu ------------------------------------------------------------ */
 
 if (nav && hamburger && navBar) {
-    const desktopQuery = window.matchMedia("(min-width: 72em)");
-
     function setMenuOpen(open) {
-        const isDesktop = desktopQuery.matches;
-        const isOpen = isDesktop || open;
+        navBar.classList.toggle("active", open);
 
-        navBar.classList.toggle("active", !isDesktop && open);
-        navBar.inert = !isDesktop && !open;
-
-        hamburger.setAttribute("aria-expanded", String(isOpen));
+        hamburger.setAttribute("aria-expanded", String(open));
         hamburger.setAttribute(
             "aria-label",
-            !isDesktop && isOpen ? "Close navigation" : "Open navigation"
+            open ? "Close navigation" : "Open navigation"
         );
-    }
-
-    setMenuOpen(false);
-
-    function closeMenu(returnFocus = false) {
-        setMenuOpen(false);
-
-        if (returnFocus) {
-            hamburger.focus();
-        }
     }
 
     // Toggle menu
@@ -42,32 +26,26 @@ if (nav && hamburger && navBar) {
         setMenuOpen(!isOpen);
     });
 
-    // Close after following a navigation link
-    navBar.addEventListener("click", (event) => {
-        if (event.target.closest("a")) {
-            closeMenu();
-        }
-    });
-
-    // Close when clicking outside navigation
+    // Close after following a navigation link or clicking outside navigation
     document.addEventListener("click", (event) => {
-        if (!nav.contains(event.target)) {
-            closeMenu();
+        const clickedNavLink = navBar.contains(event.target) && event.target.closest("a");
+
+        if (!nav.contains(event.target) || clickedNavLink) {
+            setMenuOpen(false);
         }
     });
 
     // Close with Escape
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && navBar.classList.contains("active")) {
-            closeMenu(true);
+            setMenuOpen(false);
+            hamburger.focus();
         }
     });
 
     // Reset the mobile menu state when switching to desktop,
     // so it does not unexpectedly reopen when returning to mobile.
-    desktopQuery.addEventListener("change", () => {
-        setMenuOpen(false);
-    });
+    window.matchMedia("(min-width: 72em)").addEventListener("change", () => setMenuOpen(false));
 }
 
 /* Scroll-dependent UI (passive listener, so it never delays scrolling) --- */
