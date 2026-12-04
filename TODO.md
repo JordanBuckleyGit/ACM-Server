@@ -8,16 +8,13 @@ Tick items off (`[x]`) as you go.
 
 ## 1. Links that aren't ready yet
 
-Both of these go to the "coming soon" page (`links/comingSoon.html`) until they're ready.
+This goes to the "coming soon" page (`links/comingSoon.html`) until it's ready.
 
-- [ ] **Register button** (`index.html`, search `Register</a>`).
-  - **Now:** `href="links/comingSoon.html"`.
-  - **When the 2027 form is ready:** set `href` to the form URL and add `target="_blank" rel="noopener"`.
-  - **Also:** add the form to the search-engine data in `index.html` (the `<script type="application/ld+json">` block): `"offers": { "@type": "Offer", "url": "<form URL>" }`.
+- [x] **Register button** (`index.html`): links to the 2027 Google Form, also listed in the search-engine data.
 - [ ] **"Download 2026 Past Paper"** (`links/pastEvents.html`, search `Download 2026 Past Paper`).
   - **Now:** `href="comingSoon.html"`.
   - **When the PDF is ready:** add it as `links/files/IrlCPC_Problems_2026.pdf`, then set `href="files/IrlCPC_Problems_2026.pdf" target="_blank"`.
-- After each fix, remove the `<!-- TODO: … -->` comment above the button.
+- After the fix, remove the `<!-- TODO: … -->` comment above the button.
 - The coming soon page itself can stay for future use.
 
 ## 2. IRLCPC 2027 event details
@@ -132,7 +129,7 @@ Deploying:
 - [ ] **After deploying**, open https://acm.ucc.ie/ and hard-refresh with **Cmd + Shift + R**. Check:
   - the favicon, poster, team photos and partner tiles
   - the past events and privacy policy pages
-  - the "coming soon" page, via the Register button
+  - the Register button opens the Google Form in a new tab
 - [ ] **Run Lighthouse on acm.ucc.ie** (Incognito, mobile, three runs, take the middle score). The college server's speed may differ from GitHub Pages.
 - [ ] **Search engines** *(optional)*: add acm.ucc.ie to Google Search Console and submit `https://acm.ucc.ie/sitemap.xml`.
 
